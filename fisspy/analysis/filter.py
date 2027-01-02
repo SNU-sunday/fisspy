@@ -34,5 +34,7 @@ def FourierFilter(data, nt, dt, filterRange, axis=0):
     filt = np.logical_or(np.abs(freq) < filterRange[0],
                          np.abs(freq) > filterRange[1])
     fdata = fft(data, axis=axis)
-    fdata[filt] = 0
+    index = [slice(None)] * fdata.ndim
+    index[axis] = filt
+    fdata[tuple(index)] = 0
     return ifft(fdata, axis=axis).real
